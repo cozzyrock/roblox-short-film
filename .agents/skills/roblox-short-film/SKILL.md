@@ -35,26 +35,25 @@ Read before authoring:
   ```
 - Read `output/<run>/timings.json` to get `totalFrames`, per-beat `startFrame`/`endFrame`, and `words[]` for Remotion `<Captions />`.
 
-### 2. Sculpt Dynamic 3D Assets in Live Blender 5.1+ MCP
-Sculpt every character, outfit, hair style, special creature (animal snouts, giant titans, hooded rogues, horses, etc.), custom prop, and environment set fresh for the story inside live Blender 5.1+ (`127.0.0.1:9876` via `blender` MCP tools) using raw `bpy`/`bmesh` Python:
+### 2. Sculpt 100% Fresh 3D Assets in Live Blender 5.1+
+Sculpt **brand-new** characters, distinct hairstyles, outfits, props, interactive set pieces, and a story-matched environment fresh for each prompt — **never reuse environment layouts or character models from previous generations**:
 - Follow [references/visual-style.md](./references/visual-style.md):
   - **Heads:** 64-segment beveled cylinder — bevel **ONLY** horizontal top/bottom rims (`abs(v0.z - v1.z) < 0.01`, `offset=0.14`, `segments=8`) for a glass-smooth face with zero flutes.
-  - **Hair:** Sculpt bespoke unified smooth-shaded Roblox UGC shells per character with carved asymmetric hairline fringe and outward `Solidify` (`offset=1.0`, matte roughness `0.74–0.80`, `metalness=0.0`) — never floating cones or curved sausage tubes.
+  - **Hair:** Sculpt bespoke unified smooth-shaded Roblox UGC shells per character with varied silhouettes (curly puffs, twin buns, pompadours, ponytails, crew cuts) and outward `Solidify` (`offset=1.0`, matte roughness `0.74–0.80`, `metalness=0.0`).
   - **Faces:** Curved outward-facing `FaceDecal` parented at `Head` local `(0,0,0)` with standard glTF UVs (`v=0` bottom, `v=1` top → Three.js `flipY = false`).
-  - **Rig pivots:** Keep clean articulated pivots (`Head`, `Torso`, `LeftArm`, `RightArm`, `LeftLeg`, `RightLeg`, plus any custom prop/cape/scarf/weapon/vehicle pivots needed for choreography).
-  - **Export:** Clear scene objects/data-blocks (avoid `read_factory_settings` in Blender 5.x sandbox), ground bottom at `Z=0`, face `-Y` (`+Z` in glTF), and export `.glb` (`export_apply=True`, `export_yup=True`, `export_texcoords=True`, `export_normals=True`) to `renderer/public/models/<slug>/*.glb`.
+  - **Interactive Background Assets:** Include dynamic, animatable world pivots (e.g., cruising vehicles, pumping equalizer bars, spinning rooftop signs, animated countdown billboards/clocks, sweeping searchlights, background crowd dancers, interactive light-up tiles).
+  - **Export:** Clear scene objects/data-blocks (avoid `read_factory_settings` in Blender 5.x sandbox), ground bottom at `Z=0`, face `-Y` (`+Z` in glTF), and export `.glb` (`export_apply=True`, `export_yup=True`, `export_texcoords=True`, `export_normals=True`) to a fresh folder `renderer/public/models/<slug>/*.glb`.
 
 ### 3. Author the Bespoke Three.js + Remotion Scene
 - Create `renderer/src/scenes/<Slug>Scene.tsx` (and register `<Composition id="<Slug>Scene" durationInFrames={...} fps={30} width={1080} height={1920} />` in `renderer/src/Root.tsx`):
-  - Load dynamic `.glb`s with `useGlbMap` from `../lib/motion`.
-  - Apply `FilmicToneSetup` (`ACESFilmicToneMapping`, exposure `1.05`, `PCFSoftShadowMap`, `2048×2048` soft shadows with `shadow-normalBias={0.022}`) + warm hemisphere bounce + studio front-left fill + mood accent lights.
-  - Apply `1024×1024` PBR textures (`../lib/pbr` or custom canvas textures for that specific story — chalkboards, maps, starry robes, floral kites, glowing runes, etc.).
-  - Drive any expressions via `makeFaceTexture(...)` or `createCustomFaceTexture(ctx => ...)` from `../lib/faces` — swap freely on any frame!
-  - Choreograph custom character movement, gestures, props, vehicles, particles, and camera moves synced to `timings.beats` using `smootherstep` and `dampedSpring`.
-  - Overlay `<Captions words={WORDS} />` from `../lib/Captions`, subtle warm edge vignette, and `<Audio src={staticFile("audio/<slug>.wav")} />`.
+  - Load dynamic `.glb`s with `useGlbMap` from `../lib/motion` (look up animated mesh/pivot handles via `useMemo`, not `useEffect`, so they animate deterministically on the first render pass).
+  - **Dynamic Moving Camera & Purposeful Zoom:** Never repeat flat frontal eye-level shots back-to-back. Choreograph sweeping crane dives, low-angle hero shots, 90°–150° orbital arcs, over-the-shoulder reverse angles, lateral tracking dollies, and subtle Dutch-angle tension tilts, paired with smooth dynamic `PerspectiveCamera.fov` animation (`40°–56°` + `camera.updateProjectionMatrix()`) for purposeful zoom contrast with generous headroom and zero cropped heads.
+  - **Zero Overlap & Clear Sightlines:** Keep `≥ 4.0m–4.4m` spacing between side-by-side characters (or `ΔZ ≥ 2.5m` depth stagger) and guarantee no foreground character, limb, or prop blocks any camera sightline.
+  - **Interactive Background & Micro-Details:** Animate background crowds, vehicles, billboards, equalizers, searchlights, and reactive lighting in sync with every story beat; drive detailed beat-specific faces (tired eyebags, bloodshot veins, temple sweat, tears, shades, expressions) via `createCustomFaceTexture`.
+  - Apply `FilmicToneSetup` (`ACESFilmicToneMapping`, exposure `1.06`, `PCFSoftShadowMap`, `2048×2048` soft shadows) + `1024×1024` PBR textures + `<Captions words={WORDS} />` + `<Audio src={staticFile("audio/<slug>.wav")} />`.
 
 ### 4. Visual QA Keyframes, Then Render Final 9:16 MP4
-- Type-check, bundle once, and inspect 2–3 representative keyframe stills via `read_file`:
+- Type-check, bundle once, and inspect 5–6 representative keyframe stills across varied camera angles via `read_file`:
   ```powershell
   cd renderer
   npx tsc --noEmit
@@ -62,7 +61,7 @@ Sculpt every character, outfit, hair style, special creature (animal snouts, gia
   npx remotion still "$env:TEMP\remotion_bundle" <Slug>Scene "..\output\<run>\qa_1.png" --frame=30
   npx remotion still "$env:TEMP\remotion_bundle" <Slug>Scene "..\output\<run>\qa_2.png" --frame=500
   ```
-- Fix any clipping, hair issues, camera tightness, or lighting flaws before rendering.
+- Explicitly verify in every QA still: **fresh original world/models**, **varied dynamic camera angles & crisp zoom balance**, **interactive background life**, **zero character/prop overlap or blocked camera sightlines**, and **readable storytelling micro-details**. Fix any flaws before rendering.
 - Render the final `1080×1920` 30 fps H.264 MP4:
   ```powershell
   npx remotion render "$env:TEMP\remotion_bundle" <Slug>Scene "..\output\<run>\film.mp4" --codec=h264 --crf=18 --overwrite

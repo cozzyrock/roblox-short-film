@@ -6,17 +6,35 @@ Zero-schema Agent Skill (`$roblox-short-film`) for directing and rendering verti
 - **Dynamic Animation, PBR Textures & Captions:** Your agent authors a bespoke **Three.js + Remotion** scene (`renderer/src/scenes/`) with custom `1024×1024` PBR textures, custom 2D expressions, ACES Filmic lighting, quintic/spring choreography, and word-synced single-word Remotion captions (`renderer/src/lib/`).
 - **Brisk High-Pitched Voiceover & Sound:** Free `edge-tts` neural TTS + FFmpeg pitch/speed transform (`1.15` pitch / `1.12` speed) + procedural SFX & mood BGM via `.agents/skills/roblox-short-film/scripts/make_audio.py`.
 
+## Prerequisites
+
+Make sure the following are installed and available on your `PATH`:
+
+- **Python 3.10+**
+- **Node.js 18+** (with `npm`)
+- **FFmpeg** (used for voiceover pitch/speed shaping and SFX/BGM mixing)
+- **Blender 5.1+** with the official **Blender MCP** add-on enabled
+- **`blender-mcp`** CLI (e.g. via `uv tool install blender-mcp` or `pip install blender-mcp`, matching `.mcp.json`)
+
 ## Setup
 
-1. Install Python & Remotion dependencies:
+1. **Install Python dependencies:**
    ```powershell
    python -m pip install -r requirements.txt
+   ```
+2. **Install Remotion / Three.js renderer dependencies:**
+   ```powershell
    cd renderer
    npm install
    cd ..
    ```
-2. Start the official **Blender 5.1+ Lab MCP Server** (`.mcp.json`):
-   - **Edit → Preferences → Add-ons → MCP** → click **Start MCP Server** (listens on `127.0.0.1:9876`).
+3. **Start the Blender 5.1+ MCP Server:**
+   - Open Blender 5.1+.
+   - Go to **Edit → Preferences → Add-ons → MCP** and enable the add-on.
+   - Click **Start MCP Server** (listens locally on `127.0.0.1:9876`).
+4. **Verify MCP client configuration:**
+   - `.mcp.json` is preconfigured to launch `blender-mcp` for MCP-compatible agents/editors.
+   - If your agent harness manages MCP servers separately, register `blender` with command `blender-mcp`.
 
 ## Usage
 

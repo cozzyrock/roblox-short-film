@@ -1,5 +1,10 @@
 import React from "react";
 import { AbsoluteFill, Composition } from "remotion";
+import { NobodyClosesEyesScene } from "./scenes/NobodyClosesEyesScene";
+import { TOTAL_FRAMES as NOBODY_CLOSES_EYES_FRAMES } from "./scenes/nobodyClosesEyesTimings";
+import { MidnightMoonwalkScene } from "./scenes/MidnightMoonwalkScene";
+import { MidnightMoonwalkNeonScene } from "./scenes/MidnightMoonwalkNeonScene";
+import { TOTAL_FRAMES as MIDNIGHT_MOONWALK_FRAMES } from "./scenes/midnightMoonwalkTimings";
 
 /**
  * Dynamic Remotion composition registry.
@@ -30,6 +35,30 @@ export const RemotionRoot: React.FC = () => {
         id="EmptyStage"
         component={EmptyStage}
         durationInFrames={30}
+        fps={30}
+        width={1080}
+        height={1920}
+      />
+      <Composition
+        id="NobodyClosesEyesScene"
+        component={NobodyClosesEyesScene}
+        durationInFrames={NOBODY_CLOSES_EYES_FRAMES}
+        fps={30}
+        width={1080}
+        height={1920}
+      />
+      <Composition
+        id="MidnightMoonwalkScene"
+        component={MidnightMoonwalkScene}
+        durationInFrames={MIDNIGHT_MOONWALK_FRAMES}
+        fps={30}
+        width={1080}
+        height={1920}
+      />
+      <Composition
+        id="MidnightMoonwalkNeonScene"
+        component={MidnightMoonwalkNeonScene}
+        durationInFrames={MIDNIGHT_MOONWALK_FRAMES}
         fps={30}
         width={1080}
         height={1920}

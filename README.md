@@ -5,6 +5,7 @@
 Turn any story prompt into a vertical **1080×1920 (9:16) Roblox-style 3D short film**. This zero-schema Agent Skill (`$roblox-short-film`) directs the shots, sculpts 100% fresh 3D worlds in **Blender 5.1+ MCP**, animates in **Three.js + Remotion**, and renders a finished MP4 locally with brisk neural voiceover, procedural SFX/BGM, and word-synced captions. **Local rendering is free — $0 in video API costs.**
 
 [![Agent Skill](https://img.shields.io/badge/Agent_Skill-SKILL.md-0f172a?style=flat-square)](.agents/skills/roblox-short-film/SKILL.md)
+[![Best with Opus 5.5](https://img.shields.io/badge/Best_with-Opus_5.5-7c3aed?style=flat-square)](#good-to-know)
 [![Blender 5.1+ MCP](https://img.shields.io/badge/Blender-5.1%2B_MCP-ea7600?style=flat-square)](#install-as-an-agent-skill)
 [![Three.js + Remotion](https://img.shields.io/badge/Renderer-Three.js_%2B_Remotion-2563eb?style=flat-square)](#under-the-hood)
 [![Node.js 18+ & Python 3.10+](https://img.shields.io/badge/Runtime-Node_18%2B_%7C_Python_3.10%2B-268354?style=flat-square)](#install-as-an-agent-skill)
@@ -144,6 +145,8 @@ Every run enforces the saved production standard in [`references/visual-style.md
 - **ACES Filmic lighting & PBR:** `ACESFilmicToneMapping` (`exposure 1.06`), `2048×2048` `PCFSoftShadowMap`, and procedural `1024×1024` knit, tweed, wood, fabric, and cobblestone PBR packs via [`pbr.ts`](renderer/src/lib/pbr.ts).
 
 ## Good to know
+
+> **Model recommendation:** Currently works best with **Opus 5.5** (best spatial reasoning for live Blender 5.1+ sculpting, dynamic Three.js camera choreography, and multi-angle visual QA).
 
 Everything runs locally with **zero paid video model APIs and no Roblox Studio required**. Voiceover uses free neural TTS (`edge-tts`, with automatic Windows SAPI fallback) shaped through FFmpeg (`pitch=1.15`, `speed=1.12`) and mixed with synthesized SFX (`boom`, `whoosh`, `pop`, `ding`, `shock`, `door`) and mood-matched BGM (`mysterious`, `tense`, `upbeat`, `dramatic`, `chill`).
 

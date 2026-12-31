@@ -38,8 +38,8 @@ Make sure the following are installed and available on your `PATH`:
 ### Quick setup
 
 ```bash
-git clone https://github.com/zmarcusss/short-films-generator.git
-cd short-films-generator
+git clone https://github.com/zmarcusss/roblox-short-film.git
+cd roblox-short-film
 
 # 1. Install Python audio/TTS dependencies
 python -m pip install -r requirements.txt
@@ -193,10 +193,10 @@ No. This is an independent open-source project and is not affiliated with or end
 
 ## Star history
 
-<a href="https://www.star-history.com/#zmarcusss/short-films-generator&Date">
+<a href="https://www.star-history.com/#zmarcusss/roblox-short-film&Date">
   <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="https://api.star-history.com/svg?repos=zmarcusss/short-films-generator&type=Date&theme=dark" />
-    <source media="(prefers-color-scheme: light)" srcset="https://api.star-history.com/svg?repos=zmarcusss/short-films-generator&type=Date&theme=light" />
-    <img alt="Star history chart for short-films-generator" src="https://api.star-history.com/svg?repos=zmarcusss/short-films-generator&type=Date" />
+    <source media="(prefers-color-scheme: dark)" srcset="https://api.star-history.com/svg?repos=zmarcusss/roblox-short-film&type=Date&theme=dark" />
+    <source media="(prefers-color-scheme: light)" srcset="https://api.star-history.com/svg?repos=zmarcusss/roblox-short-film&type=Date&theme=light" />
+    <img alt="Star history chart for roblox-short-film" src="https://api.star-history.com/svg?repos=zmarcusss/roblox-short-film&type=Date" />
   </picture>
 </a>

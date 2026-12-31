@@ -5,11 +5,11 @@
 Turn any story prompt into a vertical **1080×1920 (9:16) Roblox-style 3D short film**. This zero-schema Agent Skill (`$roblox-short-film`) directs the shots, sculpts 100% fresh 3D worlds in **Blender 5.1+ MCP**, animates in **Three.js + Remotion**, and renders a finished MP4 locally with brisk neural voiceover, procedural SFX/BGM, and word-synced captions. **Local rendering is free — $0 in video API costs.**
 
 [![Agent Skill](https://img.shields.io/badge/Agent_Skill-SKILL.md-0f172a?style=flat-square)](.agents/skills/roblox-short-film/SKILL.md)
-[![Blender 5.1+ MCP](https://img.shields.io/badge/Blender-5.1%2B_MCP-ea7600?style=flat-square)](#setup--install)
+[![Blender 5.1+ MCP](https://img.shields.io/badge/Blender-5.1%2B_MCP-ea7600?style=flat-square)](#install-as-an-agent-skill)
 [![Three.js + Remotion](https://img.shields.io/badge/Renderer-Three.js_%2B_Remotion-2563eb?style=flat-square)](#under-the-hood)
-[![Node.js 18+ & Python 3.10+](https://img.shields.io/badge/Runtime-Node_18%2B_%7C_Python_3.10%2B-268354?style=flat-square)](#setup--install)
+[![Node.js 18+ & Python 3.10+](https://img.shields.io/badge/Runtime-Node_18%2B_%7C_Python_3.10%2B-268354?style=flat-square)](#install-as-an-agent-skill)
 
-**[See the examples](#video-examples)** · [Try a prompt](#try-a-prompt) · [Setup & install](#setup--install) · [Under the hood](#under-the-hood)
+**[See the examples](#video-examples)** · [Try a prompt](#try-a-prompt) · [Install as an Agent Skill](#install-as-an-agent-skill) · [Under the hood](#under-the-hood)
 
 <p align="center">
   <a href="examples/midnight-moonwalk/assets/midnight_moonwalk.mp4"><img src="examples/midnight-moonwalk/assets/midnight_moonwalk.gif" width="24%" alt="Midnight Moonwalk 9:16 animated preview" /></a>
@@ -21,56 +21,56 @@ Turn any story prompt into a vertical **1080×1920 (9:16) Roblox-style 3D short 
 
 </div>
 
-## Setup & Install
+## Install as an Agent Skill
 
-There are **no fixed JSON schemas, no closed enums, and no hardcoded scene templates** — every character, hairstyle, outfit, expression, prop, and environment is authored dynamically for your prompt.
-
-### Prerequisites
-
-Make sure the following are installed and available on your `PATH`:
-
-- **Python 3.10+**
-- **Node.js 18+** (with `npm`)
-- **FFmpeg** (or bundled automatically via `imageio-ffmpeg`)
-- **Blender 5.1+** with the official **Blender MCP** add-on enabled
-- **`blender-mcp`** CLI (e.g. `uv tool install blender-mcp` or `pip install blender-mcp`, matching [`.mcp.json`](.mcp.json))
-
-### Option 1: Let the skill install everything for you (recommended)
-
-Clone the repository and call the skill with `setup` in your coding agent:
+One command installs the self-contained skill directly into **Claude Code, Codex, Cursor, Antigravity, GitHub Copilot, Gemini CLI**, and other Agent Skills–compatible ADEs (no `git clone` required):
 
 ```bash
-git clone https://github.com/cozzyrock/roblox-short-film.git
-cd roblox-short-film
+npx skills add https://github.com/cozzyrock/roblox-short-film --skill roblox-short-film
 ```
 
-Then in chat:
+Other ways to install:
+
+- **GitHub CLI** (requires a `gh` version with `skill`):
+  ```bash
+  gh skill install cozzyrock/roblox-short-film roblox-short-film
+  ```
+- **Manual copy:** Copy [`.agents/skills/roblox-short-film`](.agents/skills/roblox-short-film/) into your agent's skills folder (e.g. `~/.claude/skills/`, `~/.codex/skills/`, `~/.gemini/antigravity/skills/`, or project `.agents/skills/`), keeping `SKILL.md`, `references/`, `scripts/`, and `assets/` together.
+- **Clone the repository directly** (optional, for contributors):
+  ```bash
+  git clone https://github.com/cozzyrock/roblox-short-film.git
+  cd roblox-short-film
+  ```
+
+### Step 1: Run `$roblox-short-film setup`
+
+Open any workspace folder in your coding agent and run:
 
 ```text
 $roblox-short-film setup
 ```
 
-Your agent runs [`setup.py`](.agents/skills/roblox-short-film/scripts/setup.py) to automatically install the Python audio/TTS dependencies, `renderer/` Three.js + Remotion packages, and `blender-mcp`, verify `.mcp.json` and TypeScript, and check whether Blender 5.1+ MCP is live on `127.0.0.1:9876`.
+Your agent runs [`scripts/setup.py`](.agents/skills/roblox-short-film/scripts/setup.py) to automatically:
+- Scaffold `renderer/` (Three.js + Remotion) into your workspace from the bundled skill assets if it isn't already there
+- Install Python audio/TTS packages (`numpy`, `edge-tts`, `imageio-ffmpeg`, `python-dotenv`) and `renderer/` Node dependencies
+- Install `blender-mcp` (via `uv` or `pip`) and write [`.mcp.json`](.mcp.json)
+- Verify Python 3.10+, Node.js 18+, FFmpeg, Blender 5.1+, TypeScript, and live Blender MCP connectivity
 
-### Option 2: Manual setup
+### Step 2: Start Blender 5.1+ MCP Server
 
-```bash
-# 1. Install Python audio/TTS dependencies
-python -m pip install -r requirements.txt
+- Open **Blender 5.1+**, go to **Edit → Preferences → Add-ons → MCP**, enable the add-on, and click **Start MCP Server** (listens on `127.0.0.1:9876`).
+- If your ADE manages MCP servers globally instead of reading `.mcp.json`, register `blender` with command `blender-mcp`.
 
-# 2. Install Three.js + Remotion renderer dependencies
-cd renderer && npm install && cd ..
+<details>
+<summary>Prerequisites & manual setup commands</summary>
 
-# (Or run the bundled setup script directly)
-python .agents/skills/roblox-short-film/scripts/setup.py
-```
+- **Python 3.10+**, **Node.js 18+** (`npm`), **FFmpeg** (or bundled `imageio-ffmpeg`), **Blender 5.1+** with the official MCP add-on, and **`blender-mcp`**.
+- You can also invoke the installer script directly from the terminal:
+  ```bash
+  python .agents/skills/roblox-short-film/scripts/setup.py
+  ```
 
-3. **Start the Blender 5.1+ MCP Server:**
-   - Open Blender 5.1+.
-   - Go to **Edit → Preferences → Add-ons → MCP** and enable the add-on.
-   - Click **Start MCP Server** (listens locally on `127.0.0.1:9876`).
-4. **Verify MCP configuration:**
-   - [`.mcp.json`](.mcp.json) is preconfigured to launch `blender-mcp` for MCP-compatible agents and editors. If your harness manages MCP servers separately, register `blender` with command `blender-mcp`.
+</details>
 
 <a name="try-a-prompt"></a>
 
@@ -178,7 +178,8 @@ npx remotion render "$env:TEMP\remotion_bundle" <Slug>Scene "..\output\<run>\fil
 | --- | --- |
 | [`.agents/skills/roblox-short-film/SKILL.md`](.agents/skills/roblox-short-film/SKILL.md) | Master `$roblox-short-film` Agent Skill workflow: beat planning, Blender 5.1+ MCP sculpting, Three.js + Remotion authoring, visual QA, and MP4 rendering. |
 | [`.agents/skills/roblox-short-film/references/visual-style.md`](.agents/skills/roblox-short-film/references/visual-style.md) | Saved visual quality standard: zero-reuse mandate, R6 bevel geometry, unified UGC hair, dynamic camera grammar, `fov` zoom rules, zero-overlap clearance, and PBR/lighting defaults. |
-| [`.agents/skills/roblox-short-film/scripts/setup.py`](.agents/skills/roblox-short-film/scripts/setup.py) | Automated `$roblox-short-film setup` installer & readiness checker (Python deps, `renderer/` npm packages, `blender-mcp`, `.mcp.json`, Blender 5.1+ MCP socket, and `tsc --noEmit`). |
+| [`.agents/skills/roblox-short-film/scripts/setup.py`](.agents/skills/roblox-short-film/scripts/setup.py) | Self-contained `$roblox-short-film setup` installer & readiness checker (scaffolds `renderer/` from `assets/renderer/`, installs Python + npm deps & `blender-mcp`, writes `.mcp.json`, checks Blender 5.1+ MCP & `tsc --noEmit`). |
+| [`.agents/skills/roblox-short-film/assets/renderer/`](.agents/skills/roblox-short-film/assets/renderer/) | Bundled Three.js + Remotion renderer scaffold so the skill works standalone when installed via `npx skills add` without cloning the repo. |
 | [`.agents/skills/roblox-short-film/scripts/make_audio.py`](.agents/skills/roblox-short-film/scripts/make_audio.py) | Schema-free CLI that turns any `beats.json` array into brisk high-pitched voiceover (`edge-tts` + FFmpeg), procedural SFX, mood BGM, and word-level `timings.json`. |
 | [`renderer/src/lib/motion.ts`](renderer/src/lib/motion.ts) | Reusable animation & rendering helpers: quintic `smootherstep`, `dampedSpring`, `FilmicToneSetup` (ACES Filmic + `PCFSoftShadowMap`), and `useGlbMap` deterministic GLTF loader. |
 | [`renderer/src/lib/faces.ts`](renderer/src/lib/faces.ts) | `1024×1024` 2D Roblox expression generator (`createCustomFaceTexture` + ready-made presets) for crisp beat-specific facial acting. |

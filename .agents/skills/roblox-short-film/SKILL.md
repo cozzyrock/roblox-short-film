@@ -18,15 +18,15 @@ Read before authoring:
 
 ## Setup Mode (`$roblox-short-film setup`)
 
-When invoked with `setup` (e.g., `$roblox-short-film setup`, "set up roblox-short-film", or when dependencies are missing on a fresh machine), install and verify the full local stack automatically instead of generating a video:
+When invoked with `setup` (e.g., `$roblox-short-film setup`, "set up roblox-short-film", or when `renderer/` or dependencies are missing in the current workspace), install and verify the full local stack automatically instead of generating a video:
 
-1. Run the bundled setup script:
+1. Run the bundled setup script relative to this skill's directory (`<skill-dir>`):
    ```powershell
-   python .agents/skills/roblox-short-film/scripts/setup.py
+   python "<skill-dir>/scripts/setup.py"
    ```
-   This automatically installs Python audio/TTS packages (`requirements.txt`), installs `renderer/` Node.js packages (`Three.js` + `Remotion`), installs `blender-mcp` if missing, ensures `.mcp.json` exists, checks for Blender 5.1+ and FFmpeg, tests the Blender MCP server on `127.0.0.1:9876`, and runs `npx tsc --noEmit`.
+   This works anywhere the skill is installed (via `npx skills add` in Claude Code, Codex, Cursor, Antigravity, Gemini CLI, etc., or inside a cloned repo): it scaffolds `renderer/` from `<skill-dir>/assets/renderer/` if missing, installs Python audio/TTS packages (`numpy`, `edge-tts`, `imageio-ffmpeg`, `python-dotenv`), installs `renderer/` Node.js packages (`Three.js` + `Remotion`), installs `blender-mcp` if missing, creates `.mcp.json` if missing, checks Blender 5.1+ and `127.0.0.1:9876`, and runs `npx tsc --noEmit`.
 2. If the script reports missing system runtimes (e.g., Node.js 18+ or Blender 5.1+), help the user install them via their OS package manager (`winget`/`brew`/`apt`) or direct download link.
-3. If `Blender MCP` is not yet listening on `127.0.0.1:9876`, guide the user through opening Blender 5.1+ → **Edit → Preferences → Add-ons → MCP** → **Start MCP Server**, then verify connectivity via the Blender MCP tool before reporting ready.
+3. If `Blender MCP` is not yet listening on `127.0.0.1:9876`, guide the user through opening Blender 5.1+ → **Edit → Preferences → Add-ons → MCP** → **Start MCP Server** (and register `blender-mcp` in their ADE's MCP config if it doesn't auto-read `.mcp.json`), then verify connectivity via the Blender MCP tool before reporting ready.
 
 ## Workflow
 
@@ -38,9 +38,9 @@ When invoked with `setup` (e.g., `$roblox-short-film setup`, "set up roblox-shor
     { "text": "Wait until you see what happens at 3 AM.", "sfx": "whoosh", "gap": 0.35 }
   ]
   ```
-- Generate the brisk high-pitched Roblox voiceover (`pitch=1.15`, `speed=1.12`), procedural SFX, mood BGM, and exact frame-synced `timings.json`:
+- Generate the brisk high-pitched Roblox voiceover (`pitch=1.15`, `speed=1.12`), procedural SFX, mood BGM, and exact frame-synced `timings.json` (run `scripts/make_audio.py` from this skill's directory):
   ```powershell
-  python .agents/skills/roblox-short-film/scripts/make_audio.py output/<run>/beats.json `
+  python "<skill-dir>/scripts/make_audio.py" output/<run>/beats.json `
     --out-dir output/<run> `
     --stage-to renderer/public/audio/<slug>.wav `
     --mood mysterious

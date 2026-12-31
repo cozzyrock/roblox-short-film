@@ -35,17 +35,34 @@ Make sure the following are installed and available on your `PATH`:
 - **Blender 5.1+** with the official **Blender MCP** add-on enabled
 - **`blender-mcp`** CLI (e.g. `uv tool install blender-mcp` or `pip install blender-mcp`, matching [`.mcp.json`](.mcp.json))
 
-### Quick setup
+### Option 1: Let the skill install everything for you (recommended)
+
+Clone the repository and call the skill with `setup` in your coding agent:
 
 ```bash
 git clone https://github.com/cozzyrock/roblox-short-film.git
 cd roblox-short-film
+```
 
+Then in chat:
+
+```text
+$roblox-short-film setup
+```
+
+Your agent runs [`setup.py`](.agents/skills/roblox-short-film/scripts/setup.py) to automatically install the Python audio/TTS dependencies, `renderer/` Three.js + Remotion packages, and `blender-mcp`, verify `.mcp.json` and TypeScript, and check whether Blender 5.1+ MCP is live on `127.0.0.1:9876`.
+
+### Option 2: Manual setup
+
+```bash
 # 1. Install Python audio/TTS dependencies
 python -m pip install -r requirements.txt
 
 # 2. Install Three.js + Remotion renderer dependencies
 cd renderer && npm install && cd ..
+
+# (Or run the bundled setup script directly)
+python .agents/skills/roblox-short-film/scripts/setup.py
 ```
 
 3. **Start the Blender 5.1+ MCP Server:**
@@ -161,6 +178,7 @@ npx remotion render "$env:TEMP\remotion_bundle" <Slug>Scene "..\output\<run>\fil
 | --- | --- |
 | [`.agents/skills/roblox-short-film/SKILL.md`](.agents/skills/roblox-short-film/SKILL.md) | Master `$roblox-short-film` Agent Skill workflow: beat planning, Blender 5.1+ MCP sculpting, Three.js + Remotion authoring, visual QA, and MP4 rendering. |
 | [`.agents/skills/roblox-short-film/references/visual-style.md`](.agents/skills/roblox-short-film/references/visual-style.md) | Saved visual quality standard: zero-reuse mandate, R6 bevel geometry, unified UGC hair, dynamic camera grammar, `fov` zoom rules, zero-overlap clearance, and PBR/lighting defaults. |
+| [`.agents/skills/roblox-short-film/scripts/setup.py`](.agents/skills/roblox-short-film/scripts/setup.py) | Automated `$roblox-short-film setup` installer & readiness checker (Python deps, `renderer/` npm packages, `blender-mcp`, `.mcp.json`, Blender 5.1+ MCP socket, and `tsc --noEmit`). |
 | [`.agents/skills/roblox-short-film/scripts/make_audio.py`](.agents/skills/roblox-short-film/scripts/make_audio.py) | Schema-free CLI that turns any `beats.json` array into brisk high-pitched voiceover (`edge-tts` + FFmpeg), procedural SFX, mood BGM, and word-level `timings.json`. |
 | [`renderer/src/lib/motion.ts`](renderer/src/lib/motion.ts) | Reusable animation & rendering helpers: quintic `smootherstep`, `dampedSpring`, `FilmicToneSetup` (ACES Filmic + `PCFSoftShadowMap`), and `useGlbMap` deterministic GLTF loader. |
 | [`renderer/src/lib/faces.ts`](renderer/src/lib/faces.ts) | `1024×1024` 2D Roblox expression generator (`createCustomFaceTexture` + ready-made presets) for crisp beat-specific facial acting. |

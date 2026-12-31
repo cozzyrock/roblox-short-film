@@ -16,6 +16,18 @@ Read before authoring:
 - **Approved visual standard:** [references/visual-style.md](./references/visual-style.md)
 - **Reusable Three.js / Remotion building blocks:** `renderer/src/lib/` (`motion.ts`, `faces.ts`, `pbr.ts`, `Captions.tsx`)
 
+## Setup Mode (`$roblox-short-film setup`)
+
+When invoked with `setup` (e.g., `$roblox-short-film setup`, "set up roblox-short-film", or when dependencies are missing on a fresh machine), install and verify the full local stack automatically instead of generating a video:
+
+1. Run the bundled setup script:
+   ```powershell
+   python .agents/skills/roblox-short-film/scripts/setup.py
+   ```
+   This automatically installs Python audio/TTS packages (`requirements.txt`), installs `renderer/` Node.js packages (`Three.js` + `Remotion`), installs `blender-mcp` if missing, ensures `.mcp.json` exists, checks for Blender 5.1+ and FFmpeg, tests the Blender MCP server on `127.0.0.1:9876`, and runs `npx tsc --noEmit`.
+2. If the script reports missing system runtimes (e.g., Node.js 18+ or Blender 5.1+), help the user install them via their OS package manager (`winget`/`brew`/`apt`) or direct download link.
+3. If `Blender MCP` is not yet listening on `127.0.0.1:9876`, guide the user through opening Blender 5.1+ → **Edit → Preferences → Add-ons → MCP** → **Start MCP Server**, then verify connectivity via the Blender MCP tool before reporting ready.
+
 ## Workflow
 
 ### 1. Plan the Story & Generate Audio + Exact Word Timings

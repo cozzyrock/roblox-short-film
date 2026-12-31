@@ -9,8 +9,11 @@
 # Generated media & runtime artifacts
 output/
 *.mp4
+!examples/**/*.mp4
 renderer/public/audio/
 renderer/public/models/
+renderer/src/scenes/
+renderer/src/entry_*.tsx
 
 # Node
 renderer/node_modules/

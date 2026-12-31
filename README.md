@@ -23,28 +23,15 @@ Turn any story prompt into a vertical **1080×1920 (9:16) Roblox-style 3D short 
 
 ## Install as an Agent Skill
 
+### Recommended: One-command install + `$roblox-short-film setup`
+
 One command installs the self-contained skill directly into **Claude Code, Codex, Cursor, Antigravity, GitHub Copilot, Gemini CLI**, and other Agent Skills–compatible ADEs (no `git clone` required):
 
 ```bash
 npx skills add https://github.com/cozzyrock/roblox-short-film --skill roblox-short-film
 ```
 
-Other ways to install:
-
-- **GitHub CLI** (requires a `gh` version with `skill`):
-  ```bash
-  gh skill install cozzyrock/roblox-short-film roblox-short-film
-  ```
-- **Manual copy:** Copy [`.agents/skills/roblox-short-film`](.agents/skills/roblox-short-film/) into your agent's skills folder (e.g. `~/.claude/skills/`, `~/.codex/skills/`, `~/.gemini/antigravity/skills/`, or project `.agents/skills/`), keeping `SKILL.md`, `references/`, `scripts/`, and `assets/` together.
-- **Clone the repository directly** (optional, for contributors):
-  ```bash
-  git clone https://github.com/cozzyrock/roblox-short-film.git
-  cd roblox-short-film
-  ```
-
-### Step 1: Run `$roblox-short-film setup`
-
-Open any workspace folder in your coding agent and run:
+Then open any workspace folder in your coding agent and run:
 
 ```text
 $roblox-short-film setup
@@ -54,23 +41,37 @@ Your agent runs [`scripts/setup.py`](.agents/skills/roblox-short-film/scripts/se
 - Scaffold `renderer/` (Three.js + Remotion) into your workspace from the bundled skill assets if it isn't already there
 - Install Python audio/TTS packages (`numpy`, `edge-tts`, `imageio-ffmpeg`, `python-dotenv`) and `renderer/` Node dependencies
 - Install `blender-mcp` (via `uv` or `pip`) and write [`.mcp.json`](.mcp.json)
-- Verify Python 3.10+, Node.js 18+, FFmpeg, Blender 5.1+, TypeScript, and live Blender MCP connectivity
+- Verify Python 3.10+, Node.js 18+, FFmpeg, Blender 5.1+, TypeScript (`tsc --noEmit`), and live Blender MCP connectivity
 
-### Step 2: Start Blender 5.1+ MCP Server
+Finally, open **Blender 5.1+**, go to **Edit → Preferences → Add-ons → MCP**, enable the add-on, and click **Start MCP Server** (listens on `127.0.0.1:9876`). If your ADE manages MCP servers globally instead of reading `.mcp.json`, register `blender` with command `blender-mcp`.
 
-- Open **Blender 5.1+**, go to **Edit → Preferences → Add-ons → MCP**, enable the add-on, and click **Start MCP Server** (listens on `127.0.0.1:9876`).
-- If your ADE manages MCP servers globally instead of reading `.mcp.json`, register `blender` with command `blender-mcp`.
+### Optional: Manual installation (fallback)
 
-<details>
-<summary>Prerequisites & manual setup commands</summary>
+If `npx skills add` or `$roblox-short-film setup` doesn't work on your machine, you can set everything up manually in a few commands:
 
-- **Python 3.10+**, **Node.js 18+** (`npm`), **FFmpeg** (or bundled `imageio-ffmpeg`), **Blender 5.1+** with the official MCP add-on, and **`blender-mcp`**.
-- You can also invoke the installer script directly from the terminal:
-  ```bash
-  python .agents/skills/roblox-short-film/scripts/setup.py
-  ```
+**Prerequisites:** Python 3.10+, Node.js 18+ (`npm`), FFmpeg (or bundled `imageio-ffmpeg`), and Blender 5.1+ with the MCP add-on enabled.
 
-</details>
+```bash
+# 1. Clone the repository
+git clone https://github.com/cozzyrock/roblox-short-film.git
+cd roblox-short-film
+
+# 2. Install Python audio/TTS dependencies
+python -m pip install -r requirements.txt
+
+# 3. Install Three.js + Remotion renderer dependencies
+cd renderer && npm install && cd ..
+
+# 4. Install the blender-mcp CLI
+uv tool install blender-mcp
+# (or: python -m pip install blender-mcp)
+```
+
+If you want the skill available globally in your ADE (outside this folder), copy [`.agents/skills/roblox-short-film`](.agents/skills/roblox-short-film/) into your agent's skills directory — e.g. `~/.claude/skills/`, `~/.codex/skills/`, `~/.gemini/antigravity/skills/`, or `.agents/skills/` — keeping `SKILL.md`, `references/`, `scripts/`, and `assets/` together. You can verify your setup anytime with:
+
+```bash
+python .agents/skills/roblox-short-film/scripts/setup.py --check
+```
 
 <a name="try-a-prompt"></a>
 

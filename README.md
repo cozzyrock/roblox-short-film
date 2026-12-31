@@ -38,7 +38,7 @@ Make sure the following are installed and available on your `PATH`:
 ### Quick setup
 
 ```bash
-git clone https://github.com/zmarcusss/roblox-short-film.git
+git clone https://github.com/cozzyrock/roblox-short-film.git
 cd roblox-short-film
 
 # 1. Install Python audio/TTS dependencies
@@ -193,10 +193,10 @@ No. This is an independent open-source project and is not affiliated with or end
 
 ## Star history
 
-<a href="https://www.star-history.com/#zmarcusss/roblox-short-film&Date">
+<a href="https://www.star-history.com/#cozzyrock/roblox-short-film&Date">
   <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="https://api.star-history.com/svg?repos=zmarcusss/roblox-short-film&type=Date&theme=dark" />
-    <source media="(prefers-color-scheme: light)" srcset="https://api.star-history.com/svg?repos=zmarcusss/roblox-short-film&type=Date&theme=light" />
-    <img alt="Star history chart for roblox-short-film" src="https://api.star-history.com/svg?repos=zmarcusss/roblox-short-film&type=Date" />
+    <source media="(prefers-color-scheme: dark)" srcset="https://api.star-history.com/svg?repos=cozzyrock/roblox-short-film&type=Date&theme=dark" />
+    <source media="(prefers-color-scheme: light)" srcset="https://api.star-history.com/svg?repos=cozzyrock/roblox-short-film&type=Date&theme=light" />
+    <img alt="Star history chart for roblox-short-film" src="https://api.star-history.com/svg?repos=cozzyrock/roblox-short-film&type=Date" />
   </picture>
 </a>
